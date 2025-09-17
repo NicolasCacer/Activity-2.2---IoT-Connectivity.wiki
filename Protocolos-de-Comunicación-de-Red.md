@@ -1,1 +1,1 @@
-Investigate various network protocols that are relevant to IoT. 
+Investigate various network protocols that are relevant to IoT. Ensure that your design includes the MQTT protocol. Explain why it is suitable for the proposed challenge and how it will be implemented.
