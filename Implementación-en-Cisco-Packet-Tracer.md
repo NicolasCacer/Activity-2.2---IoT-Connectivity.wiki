@@ -6,5 +6,11 @@ Conexiones cableada o inalambricas
 
 # Programación de los elementos
 ## IoT
+codigo para programar cada elemento IoT
 ## Router
-## nodos
+código para el gateway
+## server
+código para servidores
+
+# Funcionamiento de la red
+evidencia del funcionamiento
