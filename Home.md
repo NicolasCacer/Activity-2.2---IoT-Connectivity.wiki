@@ -43,7 +43,7 @@ Para diseñar y validar la conectividad de la solución propuesta se realizó el
 - [Topología de red de comunicación](https://github.com/NicolasCacer/Activity-2.2---IoT-Connectivity/wiki/Identificaci%C3%B3n-y-Tipo-de-Red#tipo-de-red)
 - [Protocolos de red](https://github.com/NicolasCacer/Activity-2.2---IoT-Connectivity/wiki/Protocolos-de-Comunicaci%C3%B3n-de-Red)
 - [Implementación en Cisco Packet Tracer](https://github.com/NicolasCacer/Activity-2.2---IoT-Connectivity/wiki/Implementaci%C3%B3n-en-Cisco-Packet-Tracer)
-- [Validación del diseño]()
+- [Validación del diseño](https://github.com/NicolasCacer/Activity-2.2---IoT-Connectivity/wiki/Validaci%C3%B3n-de-Dise%C3%B1o)
 
 Adicionalmente se realizó la asignación de roles en las actas de trabajo que se encuentran a continuación:
 - Acta 1
