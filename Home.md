@@ -39,18 +39,18 @@ El objetivo de esta actividad es diseñar y validar el componente de conectivida
 # Desarrollo de la propuesta
 
 Para diseñar y validar la conectividad de la solución propuesta se realizó el siguiente desarrollo de la solución en las secciones a continuación:
-- Identificación de proceso
-- Topología de red de comunicación
-- Protocolos de red
-- Implementación en Cisco Packet Tracer
-- Validación del diseño
+- [Identificación de proceso](https://github.com/NicolasCacer/Activity-2.2---IoT-Connectivity/wiki/Identificaci%C3%B3n-y-Tipo-de-Red)
+- [Topología de red de comunicación]()
+- [Protocolos de red]()
+- [Implementación en Cisco Packet Tracer]()
+- [Validación del diseño]()
 
 Adicionalmente se realizó la asignación de roles en las actas de trabajo que se encuentran a continuación:
 - Acta 1
 - Acta 2
 
 Por útimo, el siguiente video resume y sintetiza todo el trabajo realizado de manera breve y sencilla.
-- link video
+- [link video]()
 
 # Referencias
 >[1] ref 1  
