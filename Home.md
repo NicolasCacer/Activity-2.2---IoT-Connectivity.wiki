@@ -50,7 +50,7 @@ Adicionalmente se realizó la asignación de roles en las actas de trabajo que s
 - Acta 2
 
 Por útimo, el siguiente video resume y sintetiza todo el trabajo realizado de manera breve y sencilla.
-- [link video]()
+- [link video](https://www.youtube.com/)
 
 # Referencias
 >[1] ref 1  
