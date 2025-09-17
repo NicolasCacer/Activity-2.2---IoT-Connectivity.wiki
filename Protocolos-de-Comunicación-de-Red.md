@@ -1,1 +1,1 @@
-:)
+Investigate various network protocols that are relevant to IoT. 
