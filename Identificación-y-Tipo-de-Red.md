@@ -25,7 +25,7 @@ La principal limitación de esta topología es que el gateway representa un punt
 
 
 
-# PLataforma IoT
+# Plataforma IoT
 
 En esta actividad, la platforma IoT se implementa mediante el servidor embedido, el cual cumple con las siguientes funciones:  
 - Actuar como broker MQTT, gestionando la comunicación bajo el modelo publish/subscribe.  
