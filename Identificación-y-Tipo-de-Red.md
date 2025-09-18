@@ -12,7 +12,18 @@ Este esquema presenta varias ventajas:
 - Facilidad de gestión: el control de seguridad y acceso se realiza desde un único punto.  
 - Compatibilidad con el escenario planteado: la cobertura Wi-Fi de la Alcaldía asegura que todos los dispositivos estén dentro del alcance del router, evitando la necesidad de topologías más complejas como malla, bus, árbol o anillo.
 
-La principal limitación de esta topología es que el gateway representa un punto único de falla. No obstante, sigue siendo la opción más adecuada, dado que corresponde a la infraestructura real de una WLAN puesta por la alcaldía.  
+La principal limitación de esta topología es que el gateway representa un punto único de falla. No obstante, sigue siendo la opción más adecuada, dado que corresponde a la infraestructura real de una WLAN puesta por la alcaldía.
+
+<p align="center">
+<br/>
+  <img width="861" height="485" alt="image" src="https://github.com/user-attachments/assets/5f107f47-ac09-44c6-a47a-0f7d07b2de9b" />
+</p>
+
+<p align="center">
+  Imagen tomada de <a href="https://stl.tech/blog/network-topology-a-central-pillar-for-networks-operations">STL Tech Network Topology</a>
+</p>
+
+
 
 # PLataforma IoT
 
