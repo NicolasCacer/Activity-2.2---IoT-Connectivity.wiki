@@ -41,5 +41,13 @@ Entre los beneficios del uso de una plataforma IoT se encuentran:
 La principal limitación es que la plataforma funciona únicamente dentro del entorno local, sin posibilidad de integrarse a servicios en la nube. Sin embargo, resulta suficiente para validar y demostrar el funcionamiento de la solución IoT propuesta.
 
 # Diseño de la Red Simulada
-Considerando las limitaciones al implementar la simulación en Cisco Packet Tracer, se realizó el diseño de una red local WLAN que permitirá a los dispositivos dentro de la red local conectarse entre sí. En la solución propuesta la plataforma IoT se aloja dentro del microprocesado, es decir, como servidor web embebido que se encarga de gestionar los datos recibidos por parte de los sensores IoT dentro de la red local. Para realizar esto, se hará uso de dispositivos IoT personalizados dentro de Packet Tracer que sean los que generen las lecturas del entorno físico. Por otro lado, el servidor se alojará en una SBC (Single Board Computer) que permite porgramar el servidor embebido. Además se conectara un teléfono móvil y una laptop a la red, para garantizar el acceso desde estos dispositivos portátiles. De esta manera la red consistirá de un gateway que actua como el nodo central de la red, al cual se conectaran los dispositivos IoT, la SBC con el servidor web embebido, y los dispositivos portátiles como el celular y laptop.
+
+Dadas las limitaciones al implementar la simulación en Cisco Packet Tracer, se diseñó una red local WLAN que permite la interconexión de todos los dispositivos IoT dentro del mismo dominio inalámbrico.  
+
+En la solución propuesta, la plataforma IoT se aloja en un Single Board Computer (SBC) configurado como servidor web embebido, encargado de gestionar y visualizar los datos generados por los sensores IoT. Estos sensores se modelan como dispositivos personalizados dentro de Packet Tracer, los cuales simulan las lecturas del entorno físico.  
+
+Adicionalmente, se conectan un teléfono móvil y una laptop a la red inalámbrica, con el fin de garantizar el acceso al tablero de control desde dispositivos portátiles.  
+
+En conjunto, la red se estructura con un gateway inalámbrico que actúa como nodo central de la topología en estrella. A este punto de acceso se conectan los sensores IoT, el SBC con el servidor embebido y los dispositivos clientes (celular y laptop).  
+
 
