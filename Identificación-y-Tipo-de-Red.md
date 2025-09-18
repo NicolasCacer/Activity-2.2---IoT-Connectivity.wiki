@@ -38,5 +38,8 @@ Entre los beneficios del uso de una plataforma IoT se encuentran:
 - Simplificación en la gestión de protocolos y en la administración de la red IoT.  
 - Facilita la validación de la solución planteada al hacerla interactiva y visual.  
 
-La principal limitación es que la plataforma funciona únicamente dentro del entorno local, sin posibilidad de integrarse a servicios en la nube. Sin embargo, resulta suficiente para validar y demostrar el funcionamiento de la solución IoT propuesta.  
+La principal limitación es que la plataforma funciona únicamente dentro del entorno local, sin posibilidad de integrarse a servicios en la nube. Sin embargo, resulta suficiente para validar y demostrar el funcionamiento de la solución IoT propuesta.
+
+# Diseño de la Red Simulada
+Considerando las limitaciones al implementar la simulación en Cisco Packet Tracer, se realizó el diseño de una red local WLAN que permitirá a los dispositivos dentro de la red local conectarse entre sí. En la solución propuesta la plataforma.
 
