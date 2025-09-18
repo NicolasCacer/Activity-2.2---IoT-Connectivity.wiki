@@ -5,12 +5,14 @@ elementos dentro del packet tracer
 Conexiones cableada o inalambricas
 
 # Programación de los elementos
-## IoT
+## Dispositivos IoT
 codigo para programar cada elemento IoT
-## Router
+## Gateway
 código para el gateway
-## server
+## Servidor Embebido
 código para servidores
+## Clientes
+Código para los clientes
 
 # Funcionamiento de la red
 evidencia del funcionamiento
