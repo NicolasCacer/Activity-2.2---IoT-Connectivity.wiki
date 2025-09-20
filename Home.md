@@ -58,5 +58,5 @@ Por útimo, el siguiente video resume y sintetiza todo el trabajo realizado de m
 
 >[2] D. Soni and A. Makwana, “A survey on MQTT: A protocol of Internet of Things (IoT),” in Proc. Int. Conf. Telecommunication, Power Analysis and Computing Techniques (ICTPACT), vol. 20, Apr. 2017.
 
->[3] ref 3
+>[3] N. Aguirre, N. Aranda, and N. Balich, “Seguridad en el envío de mensajes mediante protocolo MQTT en IoT,” INNOVA UNTREF. Revista Argentina de Ciencia y Tecnología, 2019.
 
