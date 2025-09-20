@@ -42,6 +42,8 @@ Una de sus principales ventajas es el modelo de comunicación publish/subscribe,
 
 Finalmente, es importante mencionar que MQTT también se adapta fácilmente a escenarios donde se requiere reforzar la confidencialidad y la integridad de los datos. En este sentido, Aguirre, Aranda y Balich (2019) destacan que _“cifrar el mensaje de MQTT, garantiza que los mensajes enviados no podrán ser manipulado o leído sin tener la clave para descifrarlo”_ [3]. Esto demuestra que, además de su eficiencia en la comunicación, el protocolo puede integrarse con mecanismos modernos de cifrado y autenticación, asegurando un nivel de protección adecuado para las aplicaciones IoT.
 
+Por estas razones, MQTT resulta ser la opción más adecuada para el diseño de nuestra actividad de IoT.
+
 
 
 
