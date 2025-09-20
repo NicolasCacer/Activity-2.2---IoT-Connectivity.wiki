@@ -8,6 +8,12 @@ Se suele realizar una clasificación de las tecnologías de comunicación para I
 * WPAN (Wireless Personal Area Network): Estas redes cubren distancias cortas, pero ofrecen la posibilidad de organizarse en topologías en malla, lo cual mejora la resiliencia de la red y permite que los dispositivos se comuniquen de manera indirecta a través de nodos intermedios. _Ej: ZigBee_. [1]
 * Wi-Fi, Bluetooth y redes celulares: Son tecnologías más tradicionales que ofrecen mayor velocidad de transmisión y menores latencias, pero con un costo energético significativamente más alto. [1]
 
+## Protocolos de aplicación
+### MQTT (Message Queuing Telemetry Transport)
+
+Es uno de los protocolos más utilizados en IoT debido a su modelo de comunicación publish/subscribe, el cual se basa en un broker central que gestiona el envío de mensajes desde los publicadores hacia los suscriptores. Está diseñado para trabajar en entornos de bajo ancho de banda, limitaciones de batería y CPU. [1]
+
+Entre sus características clave se encuentran los niveles de Calidad de Servicio (QoS 0, 1 y 2), que permiten elegir la fiabilidad de la entrega de los mensajes; el uso de mensajes retenidos para mantener el último estado conocido; la configuración de un mensaje “will” que avisa cuando un cliente se desconecta inesperadamente; y las sesiones limpias o persistentes para mejorar la gestión de las conexiones. Su principal ventaja es ser ligero y eficiente, lo que lo convierte en una excelente opción para aplicaciones de telemetría y monitoreo remoto. [2]
 
 
 
