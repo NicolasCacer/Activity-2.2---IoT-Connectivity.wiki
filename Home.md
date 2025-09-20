@@ -53,7 +53,10 @@ Por útimo, el siguiente video resume y sintetiza todo el trabajo realizado de m
 - [link video](https://www.youtube.com/)
 
 # Referencias
+
 >[1] Gerodimos, A., Maglaras, L., Ferrag, M. A., Ayres, N., & Kantzavelou, I. (2023). IoT: Communication protocols and security threats. Internet of Things and Cyber-Physical Systems, 3, 1-13.
-[2] ref 2  
-[3] ref 3
+
+>[2] ref 2  
+
+>[3] ref 3
 
