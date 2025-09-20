@@ -54,9 +54,9 @@ Por útimo, el siguiente video resume y sintetiza todo el trabajo realizado de m
 
 # Referencias
 
->[1] Gerodimos, A., Maglaras, L., Ferrag, M. A., Ayres, N., & Kantzavelou, I. (2023). IoT: Communication protocols and security threats. Internet of Things and Cyber-Physical Systems, 3, 1-13.
+>[1] A. Gerodimos, L. Maglaras, M. A. Ferrag, N. Ayres, and I. Kantzavelou, “IoT: Communication protocols and security threats,” Internet of Things and Cyber-Physical Systems, vol. 3, pp. 1–13, Jan. 2023, doi: 10.1016/j.iotcps.2022.12.003.
 
->[2] ref 2  
+>[2] D. Soni and A. Makwana, “A survey on MQTT: A protocol of Internet of Things (IoT),” in Proc. Int. Conf. Telecommunication, Power Analysis and Computing Techniques (ICTPACT), vol. 20, Apr. 2017.
 
 >[3] ref 3
 
