@@ -34,6 +34,14 @@ Funciona sobre TCP/IP, lo que asegura la confiabilidad de la transmisión, y pue
 **CoAP**
 Al basarse en UDP, requiere de DTLS (Datagram TLS) para ofrecer confidencialidad, autenticación e integridad de los mensajes. Esto permite que CoAP sea comparable en seguridad con HTTPs, aunque sigue siendo un desafío optimizar el rendimiento en dispositivos con recursos limitados. [1]
 
+# Incorporación de MQTT 
+
+El protocolo MQTT se ha consolidado como uno de los estándares más utilizados en el Internet de las Cosas por su eficiencia y flexibilidad. Diseñado desde sus inicios para funcionar en dispositivos con recursos limitados, Soni y Makwana (2017) destacan que _“MQTT … was intended to work on low-power machines as a light-weight protocol”_ [1]. Esta característica lo convierte en una opción ideal para entornos optimizizados, como en redes IoT y aplicaciones de monitoreo remoto.
+
+Una de sus principales ventajas es el modelo de comunicación publish/subscribe, en el que los dispositivos emisores publican información en un broker central, y los receptores simplemente se suscriben a los temas de interés. Esto facilita la escalabilidad y la integración de múltiples aplicaciones en la misma red sin generar sobrecarga en los dispositivos finales.
+
+Finalmente, es importante mencionar que MQTT también se adapta fácilmente a escenarios donde se requiere reforzar la confidencialidad y la integridad de los datos. En este sentido, Aguirre, Aranda y Balich (2019) destacan que _“cifrar el mensaje de MQTT, garantiza que los mensajes enviados no podrán ser manipulado o leído sin tener la clave para descifrarlo”_ [3]. Esto demuestra que, además de su eficiencia en la comunicación, el protocolo puede integrarse con mecanismos modernos de cifrado y autenticación, asegurando un nivel de protección adecuado para las aplicaciones IoT.
+
 
 
 
