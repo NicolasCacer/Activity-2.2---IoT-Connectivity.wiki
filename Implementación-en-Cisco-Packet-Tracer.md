@@ -861,15 +861,16 @@ router rip
 version 2
 network 192.168.25.0
 network 200.1.1.0
-exit
+end
 write memory
 ```
 
 ### Access Point Alcaldía
 
-
+En el port 1 debe decir SSID `WLAN_ALCADIA` y el WPA2-PSK `IOT_MARTIN_NICOLAS`
 
 ## Internet
+
 
 
 ### Cloud de internet
