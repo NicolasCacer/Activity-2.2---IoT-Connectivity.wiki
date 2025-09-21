@@ -871,23 +871,55 @@ En el port 1 debe decir SSID `WLAN_ALCADIA` y el WPA2-PSK `IOT_MARTIN_NICOLAS`
 
 ## Internet
 
-
-
 ### Cloud de internet
+
+En la pestaña de Configuración, el la sección de cable, se debe elegir las interfaces de comunicación, que para este caso fue de Coaxial a Ethernet.
 
 ### Modem
 
+No necesita configuración alguna, solo conectar por coazial al Cloud y por Ethernet al router.
 
 ## Oficina Remota
 
 ### Router Oficina
 ```c
-// Código del dispositivo
+enable
+configure terminal
+interface g 0/0
+ip address 200.1.1.2 255.255.255.252
+no shutdown
+exit
+interface g 0/1
+ip address 192.168.0.1 255.255.255.0
+no shutdown
+exit
+ip dhcp pool lan
+network 192.168.0.0 255.255.255.0
+default-router 192.168.0.1
+exit
+router rip
+version 2
+network 192.168.0.0
+network 200.1.1.0
+end
+write memory
 ```
 
 ### Switch oficina
 ```c
-// Código del dispositivo
+enable
+configure terminal
+interface vlan 1
+ip address 192.168.0.2 255.255.255.0
+no shutdown
+exit
+interface range fastEthernet 0/1-10
+switchport mode access
+switchport access vlan 1
+exit
+ip default-gateway 192.168.0.1
+end
+write memory
 ```
 
 ### Access Point
