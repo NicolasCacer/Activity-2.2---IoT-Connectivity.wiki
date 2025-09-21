@@ -45,7 +45,7 @@ Los elementos implementados en Cisco Packet Tracer para esta simulación son:
 // Código del dispositivo
 ```
 
-### SBC MQTT Broker
+#### SBC MQTT Broker
 ```c
 // Código del dispositivo
 ```
