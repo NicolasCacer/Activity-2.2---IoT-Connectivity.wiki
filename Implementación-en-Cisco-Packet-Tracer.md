@@ -25,9 +25,10 @@ Los elementos implementados en Cisco Packet Tracer para esta simulación son:
 
 - Conexiones cableadas (Ethernet)  
   - Router Alcaldía ↔ Access Point Alcaldía  
-  - Router Alcaldía ↔ Cloud  
+  - Router Alcaldía ↔ Cloud
+  - Cloud ↔ Router Oficina Remota
   - Router Oficina Remota ↔ Access Point Oficina Remota  
-  - PC Administrativo ↔ Access Point Oficina Remota  
+  - Access Point Oficina Remota ↔ PC Administrativo
 
 - Conexiones inalámbricas (Wi-Fi)  
   - IoT Boards ↔ Access Point Alcaldía  
