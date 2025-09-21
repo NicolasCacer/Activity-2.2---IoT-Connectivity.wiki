@@ -36,12 +36,11 @@ Los elementos implementados en Cisco Packet Tracer para esta simulación son:
   - Smartphone Oficina Remota ↔ Access Point Oficina Remota  
 
 # Programación de los elementos
----
 
+---
 ## WLAN Alcaldía
 
 ### SBC Dispositivos IoT
-
 ```c
 // Código del dispositivo
 ```
@@ -52,11 +51,42 @@ Los elementos implementados en Cisco Packet Tracer para esta simulación son:
 ```
 
 ### Smarthphone y Laptop
----
+```c
+// Código del dispositivo
+```
 
+### Router Alcaldía
+```c
+// Código del dispositivo
+```
+
+### Access Point Alcaldía
+
+
+---
 ## Internet
 
----
+### Cloud de internet
 
+## Modem
+
+---
 ## Oficina Remota
+
+### Router Oficina
+```c
+// Código del dispositivo
+```
+
+### Switch oficina
+```c
+// Código del dispositivo
+```
+
+### Access Point
+
+### SmartPhone y Laptop
+
+### PC Administrativa
+
 
