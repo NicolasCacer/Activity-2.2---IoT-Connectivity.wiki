@@ -37,7 +37,6 @@ Los elementos implementados en Cisco Packet Tracer para esta simulación son:
 
 # Programación de los elementos
 
----
 ## WLAN Alcaldía
 
 ### SBC Dispositivos IoT
@@ -45,7 +44,7 @@ Los elementos implementados en Cisco Packet Tracer para esta simulación son:
 // Código del dispositivo
 ```
 
-#### SBC MQTT Broker
+### SBC MQTT Broker
 ```c
 // Código del dispositivo
 ```
@@ -63,14 +62,15 @@ Los elementos implementados en Cisco Packet Tracer para esta simulación son:
 ### Access Point Alcaldía
 
 
----
+
 ## Internet
 
-### Cloud de internet
 
-## Modem
+#### Cloud de internet
 
----
+#### Modem
+
+
 ## Oficina Remota
 
 ### Router Oficina
