@@ -37,6 +37,8 @@ Los elementos implementados en Cisco Packet Tracer para esta simulación son:
 
 # Programación de los elementos
 
+A continuación se presentan las configuraciónes, modificación y código necesario para construir la red completa.
+
 ## WLAN Alcaldía
 
 ### SBC Dispositivos IoT
@@ -66,9 +68,9 @@ Los elementos implementados en Cisco Packet Tracer para esta simulación son:
 ## Internet
 
 
-#### Cloud de internet
+### Cloud de internet
 
-#### Modem
+### Modem
 
 
 ## Oficina Remota
