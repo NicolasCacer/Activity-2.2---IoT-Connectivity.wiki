@@ -924,10 +924,451 @@ write memory
 
 ### Access Point
 
-### SmartPhone y Laptop
+En el port 1 debe decir SSID `WLAN_OFI` y el WPA2-PSK `OFICINA123`
 
-### PC Administrativa
+### SmartPhone, Laptop y PC Administrativa
 
+De manera similar a como se hizo para la red WLAN de la alcaldía, se debe reemplazar en el `main.py` de cada disósitivo
+
+```c
+// mantener la llamada original para pedir el estado al SBC
+guiEvent("state", JSON.stringify({}));
+
+// --- Variables globales para dashboard ---
+var chartsCreated = false;                     // indica si ya se creó el dashboard en DOM
+var historyData = {                            // historiales por variable
+    lluvia: [],
+    water: [],
+    tilt: [],
+    vibration: []
+};
+var MAX_POINTS = 20;                           // cuantos puntos conservar por gráfico
+
+// --- Document ready: manejadores originales (connect/subscribe/publish) ---
+$(document).ready(function() {
+    // Boton Connect
+    $("#btnConnect").on("click", function() {
+        if ($("#btnConnect").text() == "Connect") {
+            var broker_address = $("#inputBrokerAddress").val();
+            var username = $("#inputUsername").val();
+            var password = $("#inputPassword").val();
+            
+            if (!is_valid_address(broker_address)) {
+                $("#msgConnection").removeClass("text-success").addClass("text-warning");
+                $("#msgConnection").text("Error: invalid broker address.");
+            } else if (!username && password) {
+                $("#msgConnection").removeClass("text-success").addClass("text-warning");
+                $("#msgConnection").text("Error: username cannot be empty while password is non-empty.");
+            } else {
+                guiEvent("connect", JSON.stringify({"broker_address": broker_address, "username": username, "password": password}));
+            }
+        } else {
+            guiEvent("disconnect", JSON.stringify({}));
+        }
+    });
+    
+    // Boton Subscribe
+    $("#btnSubscribe").on("click", function() {
+        var topic = $("#inputSubscribeTopic").val();
+        
+        if (!topic) {
+            $("#msgSubscribeTopic").removeClass("text-success").addClass("text-warning");
+            $("#msgSubscribeTopic").text("Error: topic cannot be empty.");
+        } else if (topic.indexOf("$") === 0) {
+            $("#msgSubscribeTopic").removeClass("text-success").addClass("text-warning");
+            $("#msgSubscribeTopic").text("Error: topic cannot start with $.");
+        } else if ((topic.indexOf("#") > -1) && (topic.slice(-2) !== "/#")) {
+            $("#msgSubscribeTopic").removeClass("text-success").addClass("text-warning");
+            $("#msgSubscribeTopic").text("Error: multi-level wildcard must be at the end of the topic.");
+        } else {
+            guiEvent("subscribe", JSON.stringify({"topic": $("#inputSubscribeTopic").val()}));
+        }
+    });
+    
+    // Boton Unsubscribe
+    $("#btnUnsubscribe").on("click", function() {
+        var topic = $("#selectUnsubscribeTopic").val();
+        
+        if (!topic) {
+            $("#msgUnsubscribeTopic").removeClass("text-success").addClass("text-warning");
+            $("#msgUnsubscribeTopic").text("Error: no topic selected.");
+        } else {
+            guiEvent("unsubscribe", JSON.stringify({"topic": $("#selectUnsubscribeTopic").val()}));
+        }
+    });
+    
+    // Control QoS (original)
+    $("#inputQoS").keydown(function(e) {
+        var input = $("#inputQoS")[0];
+        var val = $("#inputQoS").val();
+        
+        if (!val && e.which !== 48 && e.which !== 49 && e.which !== 50) {
+            e.preventDefault();
+        } else if (val && !is_text_selected(input) && e.which !== 8) {
+            e.preventDefault();
+        } else if (val && is_text_selected(input) && e.which !== 8 && e.which !== 48 && e.which !== 49 && e.which !== 50) {
+            e.preventDefault();
+        }
+    });
+
+    // Publish original
+    $("#btnPublish").on("click", function() {
+        var topic = $("#inputPublishTopic").val();
+        var qos = $("#inputQoS").val();
+        
+        if (!qos) {
+            qos = "0";
+        }
+        
+        if (topic && (topic.indexOf("#") === -1) && (topic.indexOf("+") === -1)) {
+            guiEvent("publish", JSON.stringify({"topic": topic, "payload": $("#inputPublishPayload").val(), "qos": qos}));
+        } else if (topic === "") {
+            $("#msgPublish").removeClass("text-success").addClass("text-warning");
+            $("#msgPublish").text("Error: topic cannot be empty.");
+        } else if ((topic.indexOf("#") !== -1) || (topic.indexOf("+") !== -1)) {
+            $("#msgPublish").removeClass("text-success").addClass("text-warning");
+            $("#msgPublish").text("Error: topic cannot contain wildcard characters.");
+        }
+    });
+});
+
+// --- Funciones auxiliares originales (is_valid_address/is_text_selected) ---
+function is_valid_address(addr) {
+    return /^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^\s*((([0-9A-Fa-f]{1,4}:){7}([0-9A-Fa-f]{1,4}|:))|(([0-9A-Fa-f]{1,4}:){6}(:[0-9A-Fa-f]{1,4}|((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3})|:))|(([0-9A-Fa-f]{1,4}:){5}(((:[0-9A-Fa-f]{1,4}){1,2})|:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3})|:))|(([0-9A-Fa-f]{1,4}:){4}(((:[0-9A-Fa-f]{1,4}){1,3})|((:[0-9A-Fa-f]{1,4})?:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(([0-9A-Fa-f]{1,4}:){3}(((:[0-9A-Fa-f]{1,4}){1,4})|((:[0-9A-Fa-f]{1,4}){0,2}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(([0-9A-Fa-f]{1,4}:){2}(((:[0-9A-Fa-f]{1,4}){1,5})|((:[0-9A-Fa-f]{1,4}){0,3}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(([0-9A-Fa-f]{1,4}:){1}(((:[0-9A-Fa-f]{1,4}){1,6})|((:[0-9A-Fa-f]{1,4}){0,4}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(:(((:[0-9A-Fa-f]{1,4}){1,7})|((:[0-9A-Fa-f]{1,4}){0,5}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:)))(%.+)?\s*$/.test(addr);
+}
+
+function is_text_selected(input) {
+    if (typeof input.selectionStart === "number") {
+        return input.selectionStart === 0 && input.selectionEnd === input.value.length;
+    } else if (typeof document.selection !== "undefined") {
+        input.focus();
+        return document.selection.createRange().text === input.value;
+    }
+}
+
+// --- funciones de UI (estado conectado/desconectado etc) se mantienen exactamente como estaban ---
+function state(bConnected, broker_address, username, password, subscriptions, messages, events) {
+    if (bConnected) {
+        connected(broker_address, username, password, subscriptions, messages);
+    }
+    
+    $.each(events, function(key, value) {
+        $("#eventLogPanelBody").append("<samp class=\"event\"></samp><br>");
+        $(".event").last().text(JSON.stringify(value));
+    });
+}
+
+function connected(broker_address, username, password, subscriptions, messages) {
+    $("#inputBrokerAddress").prop("readonly", true).val(broker_address);
+    $("#inputUsername").prop("readonly", true).val(username);
+    $("#inputPassword").prop("readonly", true).val(password);
+    $("#btnConnect").removeClass("btn-success").addClass("btn-danger").text("Disconnect");
+    $("#msgConnection").text("");
+    $("#subscriptionsPanel").removeClass("collapse");
+    
+    $.each(subscriptions, function(key, value) {
+        $("#selectUnsubscribeTopic").append($("<option></option>").attr("value", value).text(value));
+    });
+    
+    $("#publishPanel").removeClass("collapse");
+    $("#messagesPanel").removeClass("collapse");
+
+    $.each(messages, function(key, value) {
+        $("#messagesPanelBody").append("<samp class=\"message\"></samp><br>");
+        $(".message").last().text(JSON.stringify(value));
+    });
+}
+
+function server_unavailable() {
+    $("#msgConnection").removeClass("text-success").addClass("text-warning");
+    $("#msgConnection").text("Error: connection refused, server unavailable.");
+}
+
+function unauthorized() {
+    $("#msgConnection").removeClass("text-success").addClass("text-warning");
+    $("#msgConnection").text("Error: connection refused, not authorized.");
+}
+
+function disconnected() {
+    $("#inputBrokerAddress").prop("readonly", false);
+    $("#inputUsername").prop("readonly", false);
+    $("#inputPassword").prop("readonly", false);
+    $("#btnConnect").removeClass("btn-danger").addClass("btn-success").text("Connect");
+    $("#msgConnection").text("");
+    $("#subscriptionsPanel").addClass("collapse");
+    $("#inputSubscribeTopic").val("");
+    $("#msgSubscribeTopic").text("");
+    $("#selectUnsubscribeTopic").empty();
+    $("#msgUnsubscribeTopic").text("");
+    $("#publishPanel").addClass("collapse");
+    $("#inputPublishTopic").val("");
+    $("#inputPublishPayload").val("");
+    $("#msgPublish").text("");
+    $("#messagesPanel").addClass("collapse");
+    $("#messagesPanelBody").html("");
+}
+
+function subscribe_success(topic) {
+    $("#selectUnsubscribeTopic").append($("<option></option>").attr("value", topic).text(topic));
+    $("#msgSubscribeTopic").removeClass("text-warning").addClass("text-success");
+    $("#msgSubscribeTopic").text("Success: subscribed to " + topic + ".");
+}
+
+function subscribe_fail(topic) {
+    $("#msgSubscribeTopic").removeClass("text-success").addClass("text-warning");
+    $("#msgSubscribeTopic").text("Error: already subscribed to " + topic + ".");
+}
+
+function unsubscribe_success(topic) {
+    $("#selectUnsubscribeTopic option[value='" + topic + "']").remove();
+    $("#msgUnsubscribeTopic").removeClass("text-warning").addClass("text-success");
+    $("#msgUnsubscribeTopic").text("Success: unsubscribed from " + topic + ".");
+}
+
+function unsubscribe_fail(topic) {
+    $("#msgUnsubscribeTopic").removeClass("text-success").addClass("text-warning");
+    $("#msgUnsubscribeTopic").text("Error: already unsubscribed from " + topic + ".");
+}
+
+function publish_success(topic, payload, qos) {
+    $("#msgPublish").removeClass("text-warning").addClass("text-success");
+    $("#msgPublish").text("Success: published " + payload + " to " + topic + " with QoS " + qos + ".");
+}
+
+function publish_fail(topic, payload, qos) {
+    $("#msgPublish").removeClass("text-success").addClass("text-warning");
+    $("#msgPublish").text("Error: could not publish " + payload + " to " + topic + " with QoS " + qos + ".");
+}
+
+// --- NUEVAS funciones: crear dashboard dinamicamente y actualizarlo ---
+
+// --- Funciones para dashboard ---
+
+// Crear DOM para el dashboard (tiles, progressbars y canvas)
+function createDashboardUI() {
+    if (chartsCreated) return;
+    chartsCreated = true;
+
+    var card = $("<div></div>").addClass("card bg-secondary text-white mb-3").attr("id","dashboardCard");
+    var header = $("<div></div>").addClass("card-header").text("Dashboard (live)");
+    var body = $("<div></div>").addClass("card-body");
+    
+    var rowTiles = $("<div></div>").addClass("row mb-2");
+
+    var tileL = $("<div></div>").addClass("col-6 col-md-3 mb-2");
+    tileL.append("<div class='card bg-dark text-white p-2'><div class='h6'>Lluvia</div><div id='val_lluvia' class='h4'>--</div><div class='progress'><div id='bar_lluvia' class='progress-bar' role='progressbar'></div></div></div>");
+    rowTiles.append(tileL);
+
+    var tileW = $("<div></div>").addClass("col-6 col-md-3 mb-2");
+    tileW.append("<div class='card bg-dark text-white p-2'><div class='h6'>Water</div><div id='val_water' class='h4'>--</div><div class='progress'><div id='bar_water' class='progress-bar' role='progressbar'></div></div></div>");
+    rowTiles.append(tileW);
+
+    var tileT = $("<div></div>").addClass("col-6 col-md-3 mb-2");
+    tileT.append("<div class='card bg-dark text-white p-2'><div class='h6'>Tilt</div><div id='val_tilt' class='h4'>--</div><canvas id='spark_tilt'></canvas></div>");
+    rowTiles.append(tileT);
+
+    var tileV = $("<div></div>").addClass("col-6 col-md-3 mb-2");
+    tileV.append("<div class='card bg-dark text-white p-2'><div class='h6'>Vibration</div><div id='val_vib' class='h4'>--</div><canvas id='spark_vib'></canvas></div>");
+    rowTiles.append(tileV);
+
+    var rowSparks = $("<div></div>").addClass("row");
+    var sparkL = $("<div></div>").addClass("col-6 mb-2").append("<div class='card bg-dark text-white p-2'><div class='h6'>Lluvia (hist)</div><canvas id='spark_lluvia'></canvas></div>");
+    var sparkW = $("<div></div>").addClass("col-6 mb-2").append("<div class='card bg-dark text-white p-2'><div class='h6'>Water (hist)</div><canvas id='spark_water'></canvas></div>");
+    rowSparks.append(sparkL).append(sparkW);
+
+    var riskDiv = $("<div></div>").addClass("mt-2 mb-3").attr("id","riskDiv").html("<span class='badge badge-warning'>Riesgo: --</span>");
+
+    body.append(riskDiv);
+    body.append(rowTiles);
+    body.append(rowSparks);
+    card.append(header).append(body);
+
+    // insertar ANTES de los mensajes
+    $("#messagesPanel").before(card);
+}
+
+// Dibujar sparkline con ejes y escala fija
+function drawSparkline(canvasId, arr, color, yMin=0, yMax=100) {
+    var canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+
+    canvas.width = 360;
+    canvas.height = 100;
+
+    var ctx = canvas.getContext("2d");
+    var w = canvas.width;
+    var h = canvas.height;
+
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = "#1f2530";
+    ctx.fillRect(0,0,w,h);
+
+    // Ejes
+    ctx.strokeStyle = "#666";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(30, h-20);
+    ctx.lineTo(w-5, h-20); // eje X
+    ctx.moveTo(30, 10);
+    ctx.lineTo(30, h-20);  // eje Y
+    ctx.stroke();
+
+    // Ticks Y
+    ctx.fillStyle = "#aaa";
+    ctx.font = "10px Arial";
+    for (let i=0; i<=5; i++) {
+        let yVal = yMin + (i*(yMax-yMin)/5);
+        let yPix = h-20 - (i*(h-30)/5);
+        ctx.fillText(yVal.toFixed(0), 2, yPix+3);
+        ctx.beginPath();
+        ctx.moveTo(25, yPix);
+        ctx.lineTo(30, yPix);
+        ctx.stroke();
+    }
+
+    if (!arr || arr.length < 2) return;
+
+    // Escalar valores a rango fijo
+    var stepX = (w-40) / (Math.max(arr.length - 1, 1));
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    for (let i = 0; i < arr.length; i++) {
+        let x = 30 + i * stepX;
+        let y = h-20 - ((arr[i] - yMin) / (yMax - yMin) * (h-30));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+}
+
+
+
+// actualiza UI del dashboard y dibuja sparklines
+function updateDashboard(payload) {
+    if (!payload) return;
+
+    // crear UI si no esta
+    if (!chartsCreated) createDashboardUI();
+
+    // valores (asegurar numeros)
+    var lluvia = parseFloat(payload.lluvia) || 0;
+    var water = parseFloat(payload.water) || 0;
+    var tilt = parseFloat(payload.tilt) || 0;
+    var vibration = parseFloat(payload.vibration) || 0;
+    var riesgo = payload.riesgo || "--";
+
+    // push a historiales y recortar
+    historyData.lluvia.push(lluvia);
+    historyData.water.push(water);
+    historyData.tilt.push(tilt);
+    historyData.vibration.push(vibration);
+
+    if (historyData.lluvia.length > MAX_POINTS) historyData.lluvia.shift();
+    if (historyData.water.length > MAX_POINTS) historyData.water.shift();
+    if (historyData.tilt.length > MAX_POINTS) historyData.tilt.shift();
+    if (historyData.vibration.length > MAX_POINTS) historyData.vibration.shift();
+
+    // actualizar textos
+    $("#val_lluvia").text(lluvia.toFixed(2));
+    $("#val_water").text(water.toFixed(2));
+    $("#val_tilt").text(tilt.toFixed(2));
+    $("#val_vib").text(vibration.toFixed(2));
+
+    // progress bars: lluvia 0-100 (%), water 0-20 -> escala 0-100
+    var pLluvia = Math.max(0, Math.min(100, lluvia));
+    var pWater = Math.max(0, Math.min(100, (water / 20) * 100));
+
+    $("#bar_lluvia").css("width", pLluvia + "%").text(Math.round(pLluvia) + "%");
+    $("#bar_water").css("width", pWater + "%").text(Math.round(pWater) + "%");
+
+    // riesgo badge
+    var badge = $("<span></span>").addClass("badge");
+    if (riesgo === "maximo") {
+        badge.addClass("badge-danger").text("RIESGO MAXIMO");
+    } else if (riesgo === "secundario") {
+        badge.addClass("badge-warning").text("RIESGO SECUNDARIO");
+    } else {
+        badge.addClass("badge-success").text("NORMAL");
+    }
+    $("#riskDiv").empty().append(badge);
+
+    // dibujar sparklines (colores distintos)
+	drawSparkline("spark_lluvia", historyData.lluvia, "#4aa3df", 0, 100);
+	drawSparkline("spark_water", historyData.water, "#00c49a", 0, 20);
+	drawSparkline("spark_tilt", historyData.tilt, "#f39c12", 0, 5);
+	drawSparkline("spark_vib", historyData.vibration, "#e74c3c", 0, 2);
+}
+
+// --- Reemplazo de message_received: mantiene output textual y actualiza dashboard ---
+function message_received(data) {
+    // seguir mostrando mensajes como antes
+    $("#messagesPanelBody").append("<samp class='message'></samp><br>");
+    $(".message").last().text(JSON.stringify(data));
+
+    // parsear payload seguro (payload viene a veces como string JSON)
+    var payload = null;
+    try {
+        if (typeof data.payload === "string") {
+            payload = JSON.parse(data.payload);
+        } else {
+            payload = data.payload;
+        }
+    } catch (e) {
+        // parseo doble posible (a veces viene con escapes)
+        try {
+            payload = JSON.parse(JSON.stringify(data.payload));
+        } catch (e2) {
+            console.error("No se pudo parsear payload:", e, e2, data);
+            payload = null;
+        }
+    }
+
+    if (payload) {
+        // actualizar dashboard con los valores
+        updateDashboard(payload);
+    }
+}
+
+// --- el resto de funciones originales de eventos siguen iguales (print_event, update) ---
+function print_event(data) {
+    $("#eventLogPanelBody").append("<samp class=\"event\"></samp><br>");
+    $(".event").last().text(JSON.stringify(data));
+}
+
+function update(type, args) {
+    data = JSON.parse(args);
+    
+    if (type === "state") {
+        state(data.connected, data.broker_address, data.username, data.password, data.subscriptions, data.messages, data.events);
+    } else if (type === "connected") {
+        connected(data.broker_address, data.username, data.password, data.subscriptions);
+    } else if (type === "server_unavailable") {
+        server_unavailable();
+    } else if (type === "unauthorized") {
+        unauthorized();
+    } else if (type === "disconnected") {
+        disconnected();
+    } else if (type === "subscribe_success") {
+        subscribe_success(data.topic);
+    } else if (type === "subscribe_fail") {
+        subscribe_fail(data.topic);
+    } else if (type === "unsubscribe_success") {
+        unsubscribe_success(data.topic);
+    } else if (type === "unsubscribe_fail") {
+        unsubscribe_fail(data.topic);
+    } else if (type === "publish_success") {
+        publish_success(data.topic, data.payload, data.qos);
+    } else if (type === "publish_fail") {
+        publish_fail(data.topic, data.payload, data.qos);
+    } else if (type === "message_received") {
+        message_received(data);
+    } else if (type === "print_event") {
+        print_event(data);
+    }
+}
+```
 # Funcionamiento de la red
 
 una vez que ya todo esta configurado es hora de hacerlo funcionar, para ellos se deben realizar los siguientes pasos:
