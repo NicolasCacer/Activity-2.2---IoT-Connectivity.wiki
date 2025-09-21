@@ -1372,18 +1372,19 @@ function update(type, args) {
 # Funcionamiento de la red
 
 una vez que ya todo esta configurado es hora de hacerlo funcionar, para ellos se deben realizar los siguientes pasos:
-* a
-* b
-* c
-* d
-* e
-* f
-* g
-* h
-* i
-* j
-* k
-* l
-* m
+* Abrir el MQTT Broker y verificar si en los usuarios autorizados salen registrados el usuario y contraseña. Si no es así, desde la pestaña de programación darle parar y ejecutar, y abrir la aplicación nuevamente desde el desktop.
+* Abrir uno de los dispositivos IoT, darle en la pestaña de programación darle parar y ejecutar al código.
+* Validar en el MQTT Broker si se registró un dispositivo con el nombre ESP32.
+* Desde cualquier dispositivo de los teléfonos, computadores o portátiles de la WLAN de la alcaldía o de la oficina, se puede abrir la aplicación MQTT Client y se ingresa la información.
+
+<img width="564" height="352" alt="image" src="https://github.com/user-attachments/assets/1293f407-35f7-479e-8235-ec5b7a21b27f" />
+
+* Bajar y suscribirse al topic `Data`
+
+<img width="578" height="254" alt="image" src="https://github.com/user-attachments/assets/d6e1ac5f-9f26-4b18-840c-dc983f089bc9" />
+
+* Una vez hecho lo anterior, más abajo debería verse el dashaboard con los datos que esta transmiendo en tiempo real.
+
+<img width="774" height="743" alt="image" src="https://github.com/user-attachments/assets/e96608ff-527b-4bca-a9c0-a3f4c4aa23fd" />
 
 
