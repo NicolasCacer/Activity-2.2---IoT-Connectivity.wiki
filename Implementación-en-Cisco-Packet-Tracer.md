@@ -1390,5 +1390,5 @@ una vez que ya todo esta configurado es hora de hacerlo funcionar, para ellos se
 6. Una vez hecho lo anterior, más abajo debería verse el dashaboard con los datos que esta transmiendo en tiempo real.
 <p align="center">
 <br/>
-<img width="374" height="343" alt="image" src="https://github.com/user-attachments/assets/e96608ff-527b-4bca-a9c0-a3f4c4aa23fd" />
+<img width="574" height="543" alt="image" src="https://github.com/user-attachments/assets/e96608ff-527b-4bca-a9c0-a3f4c4aa23fd" />
 </p>
