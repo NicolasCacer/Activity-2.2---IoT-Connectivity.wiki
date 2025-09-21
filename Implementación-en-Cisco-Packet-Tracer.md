@@ -91,4 +91,21 @@ A continuación se presentan las configuraciónes, modificación y código neces
 
 ### PC Administrativa
 
+# Funcionamiento de la red
+
+una vez que ya todo esta configurado es hora de hacerlo funcionar, para ellos se deben realizar los siguientes pasos:
+* a
+* b
+* c
+* d
+* e
+* f
+* g
+* h
+* i
+* j
+* k
+* l
+* m
+
 
