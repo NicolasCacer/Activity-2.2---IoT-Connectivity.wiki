@@ -650,7 +650,7 @@ function createDashboardUI() {
     body.append(rowSparks);
     card.append(header).append(body);
 
-    // 🔹 insertar ANTES de los mensajes
+    // insertar antes de los mensajes
     $("#messagesPanel").before(card);
 }
 
