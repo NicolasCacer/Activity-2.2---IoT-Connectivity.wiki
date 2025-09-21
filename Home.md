@@ -46,8 +46,8 @@ Para diseñar y validar la conectividad de la solución propuesta se realizó el
 - [Validación del diseño](https://github.com/NicolasCacer/Activity-2.2---IoT-Connectivity/wiki/Validaci%C3%B3n-de-Dise%C3%B1o)
 
 Adicionalmente se realizó la asignación de roles en las actas de trabajo que se encuentran a continuación:
-- Acta 1
-- Acta 2
+- [Acta_1_Actividad_2_2.docx](https://github.com/user-attachments/files/22455048/Acta_1_Actividad_2_2.docx)
+- [Acta_2_Actividad_2_2.docx](https://github.com/user-attachments/files/22455051/Acta_2_Actividad_2_2.docx)
 
 Por útimo, el siguiente video resume y sintetiza todo el trabajo realizado de manera breve y sencilla.
 - [link video](https://www.youtube.com/)
