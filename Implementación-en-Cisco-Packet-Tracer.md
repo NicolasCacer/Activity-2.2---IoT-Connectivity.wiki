@@ -839,8 +839,30 @@ function update(type, args) {
 ```
 
 ### Router Alcaldía
+
+Con el siguiente código se configura lo básico que permite el funcionamiento y correcto ruteo hacía el exterior de la red WLAN de la alcadía.
+
 ```c
-// Código del dispositivo
+enable
+configure terminal
+interface g 0/0
+ip address 200.1.1.1 255.255.255.252
+no shutdown
+exit
+interface g 0/1
+ip address 192.168.25.1 255.255.255.0
+no shutdown
+exit
+ip dhcp pool lan
+network 192.168.25.0 255.255.255.0
+default-router 192.168.25.1
+exit
+router rip
+version 2
+network 192.168.25.0
+network 200.1.1.0
+exit
+write memory
 ```
 
 ### Access Point Alcaldía
